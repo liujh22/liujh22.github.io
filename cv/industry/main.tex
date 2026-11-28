@@ -20,7 +20,9 @@
 \usepackage{fontawesome5}
 \usepackage{accsupp}
 
-\geometry{letterpaper,nohead,nofoot,hmargin=1.7cm,top=1.3cm,bottom=1.2cm}
+\geometry{letterpaper,nohead,nofoot,hmargin=1.7cm,top=1.15cm,bottom=1.05cm}
+% Slightly tighter line spacing keeps everything on one page.
+\linespread{0.96}
 
 \DefineBibliographyStrings{english}{url={\textsc{url}}}
 \DeclareFieldFormat{pubstate}{\mkbibbold{\ifbibstring{#1}{\bibstring{#1}}{#1}}}
@@ -55,15 +57,15 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% layout %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \makeatletter
 \setlength{\cvDateColWidth}{2.25cm}      % years only, so a narrow date column
-\renewcommand{\arraystretch}{1.1}
-\setlength{\bibitemsep}{0.6ex}
+\renewcommand{\arraystretch}{1.05}
+\setlength{\bibitemsep}{0.4ex}
 % Ragged-right text in the rubric tables: no stretched word gaps.
 \renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
 
 % Same space above every section, whether it is a rubric (\makerubric) or a
 % free-form block (\makerubrichead).
 \newlength{\cvsectionskip}
-\setlength{\cvsectionskip}{12pt}
+\setlength{\cvsectionskip}{9pt}
 \setlength{\LTpre}{\cvsectionskip}
 \setlength{\LTpost}{0pt}
 \setlength{\rubricafterspace}{0pt}
@@ -105,9 +107,11 @@
 
 \makerubrichead{Publications}
 \nocite{*}
-\vspace{-4pt}
+\vspace{-6pt}
 \printbibliography[heading={none}]
+\vspace{-6pt}
 
+\makerubric{talks_presentations}
 \makerubric{skills}
 \makerubric{awards}
 
