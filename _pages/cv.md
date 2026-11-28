@@ -6,7 +6,7 @@ nav: true
 nav_order: 5
 ---
 
-<!-- Two versions of the CV, built from cv/main.tex (academic) and cv/resume.tex (industry) by cv/render_cv.sh.
+<!-- Two versions of the CV, built from cv/main.tex (academic) and cv/industry/main.tex (industry) by cv/render_cv.sh.
      The links work without JavaScript (they open the PDF); assets/js/cv-switch.js turns them into a switch
      for the viewer below. /cv/#industry opens the industry version directly. -->
 <style>

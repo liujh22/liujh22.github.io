@@ -148,19 +148,3 @@
 
 
 \RequirePackage[colorlinks=true,allcolors=black,breaklinks=true]{hyperref}
-
-%%%%%%%%%%%%%%%
-% Helpers for research_experience.tex, which is shared by the academic CV
-% (main.tex) and the industry resume (resume.tex).
-
-% Keyword line under a position. The resume turns it off with \cvkeywordsfalse.
-\newif\ifcvkeywords
-\cvkeywordstrue
-\newcommand{\cvkeywords}[1]{\ifcvkeywords\textcolor{SwishLineColour}{#1}\par\fi}
-
-% Compact bullet list (the curve class does not define itemize).
-\newenvironment{cvitems}{%
-  \begin{list}{\color{MarkerColour!80!black}\textbullet}{%
-    \setlength{\leftmargin}{1.1em}\setlength{\labelwidth}{0.65em}\setlength{\labelsep}{0.45em}%
-    \setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\topsep}{2pt}%
-    \setlength{\partopsep}{0pt}}}{\end{list}}

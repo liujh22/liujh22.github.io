@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   rendercv:
-    name: Build PDFs from cv/main.tex and cv/resume.tex
+    name: Build PDFs from cv/main.tex and cv/industry/main.tex
     runs-on: ubuntu-latest
 
     steps:

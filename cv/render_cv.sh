@@ -1,33 +1,36 @@
 #!/usr/bin/env bash
-# Build both CV versions and copy the PDFs into assets/pdf:
-#   main.tex   -> assets/pdf/Jiahuan_s_CV.pdf       (academic CV)
-#   resume.tex -> assets/pdf/Jiahuan_Liu_Resume.pdf (industry resume)
+# Build both CV versions and copy the PDFs into assets/pdf.
+# The two versions are separate sets of files and share nothing:
+#   cv/main.tex          -> assets/pdf/Jiahuan_s_CV.pdf       (academic CV)
+#   cv/industry/main.tex -> assets/pdf/Jiahuan_Liu_Resume.pdf (industry resume)
 set -euo pipefail
 
 CV_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SITE_ROOT="$(cd "$CV_DIR/.." && pwd)"
 PDF_DIR="$SITE_ROOT/assets/pdf"
 
-# "<tex file>:<pdf name without extension>"
+# "<folder under cv/>:<tex file>:<pdf name without extension>"
 TARGETS=(
-  "main.tex:Jiahuan_s_CV"
-  "resume.tex:Jiahuan_Liu_Resume"
+  ".:main.tex:Jiahuan_s_CV"
+  "industry:main.tex:Jiahuan_Liu_Resume"
 )
 
-cd "$CV_DIR"
 mkdir -p "$PDF_DIR"
 
 build_one() {
-  local tex_file="$1" job="$2"
+  local src_dir="$CV_DIR/$1" tex_file="$2" job="$3"
   local pdf_tmp="$job.pdf"
 
-  if [[ ! -f "$tex_file" ]]; then
-    echo "Error: missing $CV_DIR/$tex_file" >&2
+  if [[ ! -f "$src_dir/$tex_file" ]]; then
+    echo "Error: missing $src_dir/$tex_file" >&2
     exit 1
   fi
 
+  # Build inside the version's own folder so it only sees its own files.
+  cd "$src_dir"
+
   if command -v latexmk >/dev/null 2>&1; then
-    echo "Building $tex_file with latexmk..."
+    echo "Building $1/$tex_file with latexmk..."
     latexmk -pdf \
       -interaction=nonstopmode \
       -halt-on-error \
@@ -49,7 +52,7 @@ build_one() {
       exit 1
     fi
 
-    echo "Building $tex_file with $engine..."
+    echo "Building $1/$tex_file with $engine..."
     "$engine" -interaction=nonstopmode -halt-on-error -file-line-error -jobname="$job" "$tex_file"
     if command -v biber >/dev/null 2>&1; then
       biber "$job" || true
@@ -59,7 +62,7 @@ build_one() {
   fi
 
   if [[ ! -f "$pdf_tmp" ]]; then
-    echo "Error: expected output $CV_DIR/$pdf_tmp not found." >&2
+    echo "Error: expected output $src_dir/$pdf_tmp not found." >&2
     exit 1
   fi
 
@@ -75,5 +78,6 @@ build_one() {
 }
 
 for target in "${TARGETS[@]}"; do
-  build_one "${target%%:*}" "${target##*:}"
+  IFS=":" read -r target_dir target_tex target_job <<<"$target"
+  build_one "$target_dir" "$target_tex" "$target_job"
 done
