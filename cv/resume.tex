@@ -1,0 +1,106 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Jiahuan Liu -- industry resume (one page, US letter).
+%
+% The academic CV is main.tex. Both are built by render_cv.sh:
+%     main.tex   -> assets/pdf/Jiahuan_s_CV.pdf       (academic CV)
+%     resume.tex -> assets/pdf/Jiahuan_Liu_Resume.pdf (industry resume)
+%
+% Shared with the academic CV: settings.sty, own-bib.bib, research_experience.tex,
+% skills.tex and awards.tex. Edit those once and both versions follow.
+% Resume only: this file and resume_education.tex.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[letterpaper,skipsamekey,10pt,english]{curve}
+
+% Companies ask for the anticipated graduation date on the resume.
+\newcommand{\ExpectedGraduation}{May 2030}
+
+\PassOptionsToPackage{style=ieee,sorting=ydnt,uniquename=init,defernumbers=true,maxbibnames=99}{biblatex}
+\usepackage{settings}
+\usepackage{fontawesome5}
+\usepackage{accsupp}
+
+\geometry{letterpaper,nohead,nofoot,hmargin=1.7cm,top=1.3cm,bottom=1.2cm}
+
+\DefineBibliographyStrings{english}{url={\textsc{url}}}
+\DeclareFieldFormat{pubstate}{\mkbibbold{\ifbibstring{#1}{\bibstring{#1}}{#1}}}
+\addbibresource{own-bib.bib}
+\mynames{Liu/Jiahuan,
+  Liu/J.}
+
+% Lining figures (no "osf" option), which read better in a dense one-pager.
+\ifxetexorluatex
+  \usepackage{fontspec}
+  \usepackage[p]{cochineal}
+  \usepackage[medium,bold]{cabin}
+  \usepackage[varqu,varl,scale=0.9]{zi4}
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage[p]{cochineal}
+  \usepackage{cabin}
+  \usepackage[varqu,varl,scale=0.9]{zi4}
+  % Keep the PDF text layer clean for applicant-tracking systems and copy/paste:
+  % ligature glyphs map back to plain letters ("fi" in "zebrafish", "ij" in
+  % "Beijing"), so keyword search finds the words.
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+  \pdfglyphtounicode{uniFB00}{0066 0066}\pdfglyphtounicode{uniFB01}{0066 0069}
+  \pdfglyphtounicode{uniFB02}{0066 006C}\pdfglyphtounicode{uniFB03}{0066 0066 0069}
+  \pdfglyphtounicode{uniFB04}{0066 0066 006C}
+  \pdfglyphtounicode{ij}{0069 006A}\pdfglyphtounicode{IJ}{0049 004A}
+\fi
+
+\hypersetup{pdftitle={Jiahuan Liu -- Resume},pdfauthor={Jiahuan Liu}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% layout %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+\cvkeywordsfalse                         % no keyword lines in the resume
+\setlength{\cvDateColWidth}{2.25cm}      % years only, so a narrow date column
+\renewcommand{\arraystretch}{1.1}
+\setlength{\bibitemsep}{0.6ex}
+% Ragged-right text in the rubric tables: no stretched word gaps.
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% Same space above every section, whether it is a rubric (\makerubric) or a
+% free-form block (\makerubrichead).
+\newlength{\cvsectionskip}
+\setlength{\cvsectionskip}{10pt}
+\setlength{\LTpre}{\cvsectionskip}
+\setlength{\LTpost}{0pt}
+\setlength{\rubricafterspace}{0pt}
+\setlength{\rubricspace}{1pt}
+\renewcommand{\makerubrichead}[1]{\par\vskip\cvsectionskip\noindent\@@rubrichead{#1}\par\nobreak\vskip 3pt}
+
+% Icons are decoration: hide them from the PDF text layer.
+\newcommand{\cvicon}[1]{\BeginAccSupp{method=escape,ActualText={}}#1\EndAccSupp{}}
+\renewcommand{\makefield}[2]{\makebox[1.6em]{\color{MarkerColour!80!black}\cvicon{#1}}#2\hspace{1.1em}}
+\makeatother
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% header %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\leftheader{%
+  {\LARGE\bfseries\sffamily Jiahuan Liu}\\[2pt]
+  \makefield{\faEnvelope[regular]}{\href{mailto:ntd9kz@virginia.edu}{\texttt{ntd9kz@virginia.edu}}}%
+  \makefield{\raisebox{0.12ex}{\faPhone}}{\texttt{+1 929-689-5869}}%
+  \makefield{\raisebox{0.12ex}{\faMapMarker}}{\texttt{Charlottesville, VA}}\\
+  \makefield{\faGlobe}{\href{https://liujh22.github.io/}{\texttt{liujh22.github.io}}}%
+  \makefield{\faGithub}{\href{https://github.com/liujh22}{\texttt{github.com/liujh22}}}%
+  \makefield{\faLinkedin}{\href{https://www.linkedin.com/in/jiahuan-liu-aaa6b7259}{\texttt{linkedin.com/in/jiahuan-liu-aaa6b7259}}}%
+  \makefield{\faGraduationCap}{\href{https://scholar.google.com/citations?user=IsKJDggAAAAJ}{\texttt{Google Scholar}}}%
+}
+\rightheader{~}
+\setlength{\headerspace}{2pt}
+
+\begin{document}
+\makeheaders[c]
+
+\makerubric{resume_education}
+\makerubric{research_experience}
+
+\makerubrichead{Publications}
+\nocite{*}
+\vspace{-4pt}
+\printbibliography[heading={none}]
+
+\makerubric{skills}
+\makerubric{awards}
+
+\end{document}

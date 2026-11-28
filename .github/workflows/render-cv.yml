@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   rendercv:
-    name: Build PDF from cv/main.tex
+    name: Build PDFs from cv/main.tex and cv/resume.tex
     runs-on: ubuntu-latest
 
     steps:
@@ -25,22 +25,24 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y texlive texlive-latex-extra texlive-fonts-extra biber latexmk
 
-      - name: Build CV PDF
+      - name: Build CV PDFs
         run: |
           chmod +x cv/render_cv.sh
           ./cv/render_cv.sh
 
-      - name: Upload CV PDF artifact
+      - name: Upload CV PDF artifacts
         uses: actions/upload-artifact@v4
         with:
           name: cv-pdf
-          path: assets/pdf/Jiahuan_s_CV.pdf
+          path: |
+            assets/pdf/Jiahuan_s_CV.pdf
+            assets/pdf/Jiahuan_Liu_Resume.pdf
 
       - name: Push the changes
         run: |
           git config --global user.name "${{ github.actor }}"
           git config --global user.email "${{ github.actor }}@users.noreply.github.com"
-          git add assets/pdf/Jiahuan_s_CV.pdf
+          git add assets/pdf/Jiahuan_s_CV.pdf assets/pdf/Jiahuan_Liu_Resume.pdf
           if git diff --cached --quiet; then
             echo "No PDF changes to commit."
             exit 0
