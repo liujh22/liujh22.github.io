@@ -1,17 +1,18 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Jiahuan Liu -- industry resume (one page, US letter).
 %
-% The academic CV is main.tex. Both are built by render_cv.sh:
-%     main.tex   -> assets/pdf/Jiahuan_s_CV.pdf       (academic CV)
-%     resume.tex -> assets/pdf/Jiahuan_Liu_Resume.pdf (industry resume)
+% This folder (cv/industry/) is a complete, separate set of files for the
+% industry resume. Nothing here is shared with the academic CV in cv/:
+% editing these files never changes the academic CV, and the other way round.
 %
-% Shared with the academic CV: settings.sty, own-bib.bib, research_experience.tex,
-% skills.tex and awards.tex. Edit those once and both versions follow.
-% Resume only: this file and resume_education.tex.
+% Built by cv/render_cv.sh:
+%     cv/main.tex          -> assets/pdf/Jiahuan_s_CV.pdf       (academic CV)
+%     cv/industry/main.tex -> assets/pdf/Jiahuan_Liu_Resume.pdf (industry resume)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \documentclass[letterpaper,skipsamekey,10pt,english]{curve}
 
-% Companies ask for the anticipated graduation date on the resume.
+% Google's Student Researcher posting requires the anticipated graduation
+% date on the resume. Used in education.tex.
 \newcommand{\ExpectedGraduation}{May 2030}
 
 \PassOptionsToPackage{style=ieee,sorting=ydnt,uniquename=init,defernumbers=true,maxbibnames=99}{biblatex}
@@ -53,7 +54,6 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% layout %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \makeatletter
-\cvkeywordsfalse                         % no keyword lines in the resume
 \setlength{\cvDateColWidth}{2.25cm}      % years only, so a narrow date column
 \renewcommand{\arraystretch}{1.1}
 \setlength{\bibitemsep}{0.6ex}
@@ -63,7 +63,7 @@
 % Same space above every section, whether it is a rubric (\makerubric) or a
 % free-form block (\makerubrichead).
 \newlength{\cvsectionskip}
-\setlength{\cvsectionskip}{10pt}
+\setlength{\cvsectionskip}{12pt}
 \setlength{\LTpre}{\cvsectionskip}
 \setlength{\LTpost}{0pt}
 \setlength{\rubricafterspace}{0pt}
@@ -73,6 +73,14 @@
 % Icons are decoration: hide them from the PDF text layer.
 \newcommand{\cvicon}[1]{\BeginAccSupp{method=escape,ActualText={}}#1\EndAccSupp{}}
 \renewcommand{\makefield}[2]{\makebox[1.6em]{\color{MarkerColour!80!black}\cvicon{#1}}#2\hspace{1.1em}}
+
+% Compact bullet list for research_experience.tex (the curve class does not
+% define itemize).
+\newenvironment{cvitems}{%
+  \begin{list}{\color{MarkerColour!80!black}\textbullet}{%
+    \setlength{\leftmargin}{1.1em}\setlength{\labelwidth}{0.65em}\setlength{\labelsep}{0.45em}%
+    \setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\topsep}{2pt}%
+    \setlength{\partopsep}{0pt}}}{\end{list}}
 \makeatother
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% header %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -92,7 +100,7 @@
 \begin{document}
 \makeheaders[c]
 
-\makerubric{resume_education}
+\makerubric{education}
 \makerubric{research_experience}
 
 \makerubrichead{Publications}
